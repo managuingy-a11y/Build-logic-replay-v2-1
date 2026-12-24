@@ -124,7 +124,21 @@ app.get("/data", (req, res) => {
 app.get("/health", (req, res) => {
   res.send("Relay online");
 });
+// Binary encoder for Build Logic
+app.get("/binary", (req, res) => {
+  const sid = getSid(req);
+  const message = getChannel(sid);
 
+  const binary = Array.from(message)
+    .map(char => char.charCodeAt(0).toString(2).padStart(8, "0"))
+    .join("");
+
+  res.set("Cache-Control", "no-store");
+  res.json({
+    sid: sid,
+    value: binary
+  });
+});
 const port = process.env.PORT || 3000;
 
 app.listen(port, "0.0.0.0", () => {
