@@ -11,6 +11,7 @@ const channels = new Map();
 
 function getSid(req) {
   return String(
+    req.headers.sid ||
     req.query.sid ||
     req.body?.sid ||
     req.body?.SID ||
